@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.18)
+project(VyshKat LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(VyshKat src/main.cpp)
+enable_testing()
+add_executable(tests tests/tests.cpp)
+target_include_directories(tests PRIVATE src)
+add_test(NAME tests COMMAND tests)
